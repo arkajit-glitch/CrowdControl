@@ -1,0 +1,7 @@
+# Create a new random value for every environment. Do not commit .dev.vars.
+AUTH_SECRET=replace-with-a-random-secret-of-at-least-32-characters
+# Google OAuth Web application credentials. Leave unset to keep Google sign-in disabled locally.
+GOOGLE_CLIENT_ID=your-client-id.apps.googleusercontent.com
+GOOGLE_CLIENT_SECRET=your-google-client-secret
+# Localhost only. Enables the local test sign-in button; this route is unavailable on deployment.
+DEV_AUTH=true

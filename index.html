@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070b18">
+  <title>CrowdCompass — Find your people</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="login-screen" id="loginScreen">
+  <div class="login-glow glow-a"></div><div class="login-glow glow-b"></div><div class="login-grid"></div>
+  <div class="login-top"><a class="brand login-brand" href="#"><span class="brand-mark logo-mark"><img src="crowdcompass-logo.webp" alt="CrowdCompass logo"></span><span>Crowd<span>Compass</span><small>Find your people. Feel the vibe.</small></span></a><span class="login-top-note"><i class="pulse"></i> YOUR CREW IS WAITING</span></div>
+  <div class="login-layout">
+    <section class="login-story">
+      <div class="login-kicker"><span>✦</span> YOUR NIGHT. YOUR PEOPLE. YOUR WAY.</div>
+      <h1>Lost in the crowd?<br><span>Never in the</span><br><em>moment.</em></h1>
+      <p>Find your people, feel the vibe. A smarter way to reconnect when the music is loud and the crowd gets bigger.</p>
+      <div class="login-social-proof"><div class="proof-avatars"><b>A</b><b>S</b><b>R</b><b>+</b></div><span><strong>Better together.</strong><small>Made for festivals, fests & every big moment.</small></span></div>
+      <div class="login-feature-float"><span class="float-icon">◉</span><span><b>Radar is warming up</b><small>Your crew is just a little closer.</small></span><i class="pulse"></i></div>
+    </section>
+    <section class="login-card-wrap">
+      <div class="login-card">
+        <div class="login-card-head"><div class="login-card-mark logo-card-mark"><img src="crowdcompass-logo.webp" alt="CrowdCompass logo"></div><span class="login-step">WELCOME IN <b>01 / 01</b></span></div>
+        <h2>Let's get you<br><span>back to your people.</span></h2>
+        <p class="login-sub">Sign in to your CrowdCompass crew.</p>
+        <button class="google-btn" id="googleSignIn"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.25 5.47-4.73 7.16l7.27 5.64c4.25-3.92 7.5-9.72 7.5-17.27z"/><path fill="#FBBC05" d="M10.54 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.28-3.12.79-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.88.93 7.54 2.56 10.78l7.98-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.91-5.82l-7.27-5.64c-2.02 1.36-4.6 2.16-8.64 2.16-6.26 0-11.57-4.22-13.46-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg> Continue with Google <span>↗</span></button>
+        <div class="login-divider"><span></span> or continue with email <span></span></div>
+        <form id="loginForm" class="login-form">
+          <label for="loginEmail">EMAIL ADDRESS</label><div class="login-input-wrap"><span>✉</span><input id="loginEmail" type="email" placeholder="you@example.com" autocomplete="email" required></div>
+          <label for="loginPassword">PASSWORD</label><div class="login-input-wrap"><span>⌑</span><input id="loginPassword" type="password" placeholder="Enter your password" autocomplete="current-password" minlength="4" required><button type="button" id="togglePassword" aria-label="Show password">◉</button></div>
+          <div class="login-form-meta"><label class="remember-check"><input type="checkbox" checked> Remember me</label><button type="button" id="forgotPassword">Forgot password?</button></div>
+          <button class="login-submit" type="submit">Sign in <span>→</span></button>
+        </form>
+        <div class="login-bottom">New around here? <button id="createAccount">Create an account</button></div>
+        <div class="login-guest"><button id="guestDemo">Explore demo mode <span>↗</span></button></div>
+      </div>
+      <div class="login-card-foot"><span>🔒 Your location stays yours.</span><span>Privacy first, always.</span></div>
+    </section>
+  </div>
+  <div class="login-footer"><span>© 2026 CROWD COMPASS</span><span>BUILT FOR THE MOMENTS THAT MATTER <b>✦</b></span></div>
+</div>
+<div class="app-shell app-locked" id="appShell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#dashboard"><span class="brand-mark logo-mark"><img src="crowdcompass-logo.webp" alt="CrowdCompass logo"></span><span>Crowd<span>Compass</span><small>Find your people. Feel the vibe.</small></span></a>
+    <div class="side-label">WORKSPACE</div>
+    <nav class="nav">
+      <a class="nav-link active" href="#dashboard" data-page="dashboard"><span>⌂</span> Dashboard</a>
+      <a class="nav-link" href="#navigation" data-page="navigation"><span>⌖</span> Live navigation</a>
+      <a class="nav-link" href="#groups" data-page="groups"><span>♧</span> Groups</a>
+      <a class="nav-link" href="#meeting" data-page="meeting"><span>⚑</span> Meeting points</a>
+      <a class="nav-link" href="#settings" data-page="settings"><span>⚙</span> Settings & privacy</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="together">Better<br>together<span>↗</span></div>
+      <div class="sharing-card"><i class="pulse"></i><div><b id="sharingLabel">Location sharing off</b><small>You're in control</small></div><label class="switch"><input id="shareToggleSide" type="checkbox"><span></span></label></div>
+      <div class="sidebar-foot">CrowdCompass <span>Prototype v1.0</span></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="mobile-menu" id="menuBtn" aria-label="Open menu">☰</button>
+      <div class="live-pill"><i class="pulse"></i><b id="modeLabel">DEMO MODE</b><span>•</span><span id="eventLabel">Neon Nights Festival</span></div>
+      <div class="top-actions"><button class="icon-btn" id="notificationsBtn" title="Notifications">♧<em id="alertCount">2</em></button><button class="profile profile-button" id="profileButton" type="button" title="Change profile avatar">
+        <div class="avatar you-avatar" id="topUserAvatar">A</div><span id="topUserName">Alex Morgan</span>
+      </button><input type="file" id="avatarUpload" accept="image/*" hidden></div>
+    </header>
+
+    <section class="page active" id="page-dashboard">
+      <div class="welcome-row"><div><p class="eyebrow">YOUR CREW, YOUR COMPASS</p><h1>Find your people<span class="lime">.</span></h1><p class="muted">A little closer to the people who matter.</p></div><button class="primary-btn" id="quickAlert">↗ I'm HERE!</button></div>
+      <div class="dashboard-grid">
+        <article class="panel radar-panel">
+          <div class="panel-head"><div><span class="head-icon blue">◉</span><div><h2>Crowd radar</h2><p id="radarSub">Your friend is somewhere nearby…</p></div></div><span class="status-tag" id="trendTag">● HOT</span></div>
+          <div class="radar-wrap"><div class="radar-grid"><div class="radar-sweep"></div><div class="radar-cross"></div><div class="radar-dot you-dot"></div>
+            <div class="radar-self" id="radarSelf" title="Your position"><div class="radar-self-avatar" id="radarSelfAvatar">A</div><span class="radar-self-name" id="radarSelfName">YOU · ALEX</span></div>
+            <div class="friend-radar" id="friendRadar"><span class="mini-avatar">S</span></div><div class="radar-distance" id="radarDistance">48 m</div></div><div class="radar-hot" id="hotMessage"><b>🔥 HOT</b><span>Getting<br>closer!</span></div><div class="radar-coord"><b id="radarBearing">↗ 42°</b><small>relative bearing</small></div></div>
+          <div class="radar-footer"><span class="distance-chip">⌖ <b id="distanceMain">48 m</b> <small>≈ 1 min walk</small></span><span class="trend-copy" id="trendCopy">Friend is getting closer <b>›</b></span></div>
+        </article>
+
+        <article class="panel map-panel">
+          <div class="panel-head"><div><span class="head-icon blue">▣</span><div><h2>Live map</h2><p>Group locations & landmarks</p></div></div><span class="live-status"><i class="pulse"></i> Live</span></div>
+          <div id="map" class="map"></div>
+          <div class="map-legend"><span><i class="legend-dot me"></i>You</span><span><i class="legend-dot friend"></i>Friend</span><span><i class="legend-dot meeting"></i>Meet point</span></div>
+        </article>
+
+        <article class="panel compass-panel">
+          <div class="panel-head"><div><span class="head-icon violet">◈</span><div><h2>Compass</h2><p>Direction to Sarah</p></div></div></div>
+          <div class="compass"><div class="compass-ring"><span class="north">N</span><span class="east">E</span><span class="south">S</span><span class="west">W</span><div class="needle" id="needle">➤</div><div class="compass-center"></div></div><strong id="compassDistance">48 m</strong></div>
+          <div class="direction-pill" id="directionText">↗ Heading right</div>
+          <button class="here-btn" id="hereBtn"><span>⚑</span> I'M HERE!</button>
+        </article>
+
+        <article class="panel members-panel">
+          <div class="panel-head"><div><span class="head-icon blue">♧</span><div><h2>Group members</h2><p>Neon Nights Crew</p></div></div><span class="online-count">● <b id="onlineCount">3</b> online</span></div>
+          <div id="memberList" class="member-list"></div>
+          <button class="subtle-btn full" data-go="groups">Manage group <span>→</span></button>
+        </article>
+
+        <article class="panel meeting-panel">
+          <div class="panel-head"><div><span class="head-icon blue">⚑</span><div><h2>Meeting point</h2><p>Your crew's reunion spot</p></div></div><button class="tiny-btn" data-go="meeting">Edit ✎</button></div>
+          <div class="meeting-content"><div class="meeting-photo"><span>✦</span><small>MAIN STAGE</small></div><div><h3 id="meetingName">Main Stage</h3><p class="muted" id="meetingDistance">≈ 50 m away</p><p class="meeting-note" id="meetingNote">A perfect spot to reunite! 💜</p></div></div>
+          <button class="outline-btn full" data-go="meeting">View meeting point <span>→</span></button>
+        </article>
+
+        <article class="panel proximity-panel">
+          <div class="panel-head"><div><span class="head-icon lime-text">▮</span><div><h2>Proximity status</h2><p>Estimated GPS distance</p></div></div></div>
+          <div class="proximity-orbit"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="proximity-core"><b>⌖ <span id="proximityWord">NEAR</span></b><small id="proximitySub">Less than 50 m</small></div></div>
+          <p class="accuracy-note" id="accuracyNote">Demo positions · illustrative only</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="page" id="page-navigation">
+      <div class="page-heading"><p class="eyebrow">GET THERE TOGETHER</p><h1>Live navigation<span class="lime">.</span></h1><p class="muted">Follow the direction, not the crowd. Choose accessible landmarks when the area is packed.</p></div>
+      <div class="navigation-grid"><article class="panel nav-map-panel"><div class="panel-head"><div><h2>Group map</h2><p>Locations update when sharing is enabled</p></div><button class="tiny-btn" id="centerMapBtn">◎ Center map</button></div><div id="navMap" class="map large-map"></div></article><article class="panel nav-guide"><h2>Find Sarah</h2><div class="big-compass"><div class="compass-ring"><span class="north">N</span><span class="east">E</span><span class="south">S</span><span class="west">W</span><div class="needle" id="navNeedle">➤</div></div></div><div class="nav-distance"><b id="navDistance">48 m</b><span id="navDirection">North-east</span></div><div class="tip-box">✦ <span>Stay in open, accessible areas. If the crowd is dense, use your shared meeting point instead of moving through packed sections.</span></div><button class="primary-btn full" id="navHereBtn">⚑ I'm HERE!</button></article></div>
+    </section>
+
+    <section class="page" id="page-groups">
+      <div class="page-heading"><p class="eyebrow">YOUR PEOPLE</p><h1>Groups<span class="lime">.</span></h1><p class="muted">Create a private crew or join one with a group code.</p></div>
+      <div class="two-col"><article class="panel form-panel"><h2>Current group</h2><div class="group-hero"><div class="group-symbol">♧</div><div><h3 id="groupName">Neon Nights Crew</h3><p class="muted">Private group · <span id="groupCode">NITE-48X</span></p></div><button class="tiny-btn" id="copyCodeBtn">Copy code</button></div><div class="form-actions"><button class="outline-btn" id="createGroupBtn">＋ Create group</button><button class="outline-btn" id="leaveGroupBtn">Leave group</button></div><hr><h3>Join a group</h3><label class="field-label" for="joinCode">Invite code</label><input class="text-input" id="joinCode" placeholder="e.g. FEST-2026"><button class="primary-btn full" id="joinGroupBtn">Join private group</button><p class="helper">This standalone prototype stores group changes in this browser only. Multi-device invites need the real-time backend.</p></article><article class="panel form-panel"><h2>Members & access</h2><div id="groupMembersFull" class="member-list"></div><div class="privacy-callout">🔒 <div><b>Private by design</b><p>Only people with the group invite code can join. Location sharing is always opt-in and can be stopped at any time.</p></div></div></article></div>
+    </section>
+
+    <section class="page" id="page-meeting">
+      <div class="page-heading"><p class="eyebrow">REUNITE SAFELY</p><h1>Meeting points<span class="lime">.</span></h1><p class="muted">Choose a clear, accessible landmark everyone can recognise.</p></div>
+      <div class="two-col"><article class="panel form-panel"><h2>Selected meeting point</h2><div class="meeting-hero"><div class="meeting-photo large"><span>✦</span><small id="meetingHeroType">EVENT LANDMARK</small></div><h2 id="meetingHeroName">Main Stage</h2><p class="muted" id="meetingHeroDesc">Central event landmark</p><span class="status-tag">● ACTIVE</span></div><hr><h3>Choose a landmark</h3><div class="choice-list" id="meetingChoices"></div><label class="field-label" for="customMeeting">Or add a custom point</label><input id="customMeeting" class="text-input" placeholder="e.g. East Gate information desk"><button class="primary-btn full" id="addMeetingBtn">Set custom meeting point</button></article><article class="panel form-panel"><h2>Meeting point map</h2><div id="meetingMap" class="map large-map"></div><div class="tip-box">⚑ <span>Prefer official help desks, gates and open landmarks. Agree on a meeting point before the event gets crowded.</span></div></article></div>
+    </section>
+
+    <section class="page" id="page-settings">
+      <div class="page-heading"><p class="eyebrow">YOUR SAFETY, YOUR CALL</p><h1>Settings & privacy<span class="lime">.</span></h1><p class="muted">Control what is shared and how CrowdCompass guides you.</p></div>
+      <div class="settings-list panel">
+        <div class="setting-row"><div><b>Live location sharing</b><p>Allow your group to see your latest browser location.</p></div><label class="switch"><input id="shareToggle" type="checkbox"><span></span></label></div>
+        <div class="setting-row"><div><b>Demo mode</b><p>Use clearly labelled simulated positions for presentations.</p></div><label class="switch"><input id="demoToggle" type="checkbox" checked><span></span></label></div>
+        <div class="setting-row"><div><b>Haptic guidance</b><p>Optional short vibration cues when supported by your device.</p></div><label class="switch"><input id="vibrateToggle" type="checkbox"><span></span></label></div>
+        <div class="setting-row"><div><b>Device compass</b><p>Use device orientation when the browser and permissions support it.</p></div><button class="outline-btn" id="orientationBtn">Enable compass</button></div>
+        <div class="setting-row"><div><b>Request current location</b><p>Uses your browser's location permission. Works best over HTTPS or localhost.</p></div><button class="outline-btn" id="locateBtn">Use my location</button></div>
+        <div class="setting-row"><div><b>Privacy reminder</b><p>Location sharing is optional. Stop sharing immediately whenever you want.</p></div><span class="status-tag">CONSENT FIRST</span></div>
+      </div>
+      <div class="privacy-callout wide">🛡️ <div><b>Accuracy matters</b><p>GPS can drift, especially indoors and in dense crowds. Distances are estimates, not person-level positioning. This prototype does not provide a secure cross-device backend.</p></div></div>
+    </section>
+
+    <footer class="footer">Made for the moments when the crowd gets big and your world gets small. <span>© CrowdCompass</span></footer>
+  </main>
+</div>
+
+<div class="toast-stack" id="toastStack" aria-live="polite"></div>
+<div class="modal-backdrop hidden" id="alertModal"><div class="modal"><button class="modal-close" data-close>×</button><div class="modal-symbol">⚑</div><p class="eyebrow">CREW SIGNAL</p><h2>You're here. Let them know.</h2><p class="muted">Send an in-app demo alert to your group. A real multi-device alert needs the backend service.</p><button class="primary-btn full" id="sendAlertBtn">Send I'm HERE alert</button></div></div>
+<div class="modal-backdrop hidden" id="authModal"><div class="modal"><button class="modal-close" data-close>×</button><div class="brand modal-brand"><span class="brand-mark logo-mark"><img src="crowdcompass-logo.webp" alt="CrowdCompass logo"></span><span>Crowd<span>Compass</span></span></div><h2>Welcome to your crew.</h2><p class="muted">This prototype uses a local demo profile. Authentication can be connected to a provider in the backend stage.</p><input class="text-input" value="Alex Morgan" aria-label="Display name"><button class="primary-btn full" data-close>Continue to dashboard</button></div></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script src="script.js"></script>
+</body>
+</html>
