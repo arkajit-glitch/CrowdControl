@@ -2,6 +2,21 @@
 
 CrowdCompass is a private, real-time group finder for crowds. It has a responsive web interface, username/password and optional Google sign-in, private invite-code groups, opt-in GPS sharing, live maps, a heading-aware compass, proximity feedback, meeting points, and “I'm HERE!” alerts.
 
+# Description:
+Imagine you're at a concert with thousands of people around you. You want to meet your friend, but even Google Maps cannot tell you exactly how to reach them within that massive crowd.
+
+That's the problem we aim to solve with CrowdCompass.
+
+CrowdCompass is a smart crowd-navigation concept that helps friends find each other in crowded places like concerts, college festivals and public events.
+
+It combines live location sharing, directional compass guidance, distance-based feedback and vibration alerts to make finding friends easier.
+
+Our idea goes beyond simply showing where someone is. We want to help people understand which direction to move, whether they are getting closer, and where they can safely meet.
+
+Our vision is simple: Don't just locate your people. Find your people.
+
+Thank you!
+
 ## How it works
 
 - A user signs in with a CrowdCompass password account or Google. Both paths create the same signed, HTTP-only session.
@@ -103,6 +118,15 @@ After deployment, add the final Workers URL to the Google OAuth client configura
 4. On both devices, turn off demo mode and enable **Live location sharing**. Allow the browser location request.
 5. Select a member from the group list. The map, radar, distance, proximity state, and compass pointer will update from their shared location.
 6. Set a meeting point and send an **I'm HERE!** alert; the other device receives both in real time.
+
+# Screenshots
+## HomePage
+<img width="270" height="445" alt="image" src="https://github.com/user-attachments/assets/ffaa5ad3-45f0-4ed0-84b4-0b785d71effc" />
+## Livemap
+<img width="718" height="1329" alt="image" src="https://github.com/user-attachments/assets/12af2e68-d175-4960-b1e8-3e0f03feea19" />
+## Group-Member OverView
+<img width="718" height="1599" alt="image" src="https://github.com/user-attachments/assets/d16c4145-95ab-4b60-a5a6-66cb5d7d0822" />
+
 
 ## API summary
 
