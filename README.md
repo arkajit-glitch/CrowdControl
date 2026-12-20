@@ -123,9 +123,9 @@ After deployment, add the final Workers URL to the Google OAuth client configura
 ## HomePage
 <img width="270" height="445" alt="image" src="https://github.com/user-attachments/assets/ffaa5ad3-45f0-4ed0-84b4-0b785d71effc" />
 ## Livemap
-<img width="718" height="1329" alt="image" src="https://github.com/user-attachments/assets/12af2e68-d175-4960-b1e8-3e0f03feea19" />
+<img width="270" height="445" alt="image" src="https://github.com/user-attachments/assets/12af2e68-d175-4960-b1e8-3e0f03feea19" />
 ## Group-Member OverView
-<img width="718" height="1599" alt="image" src="https://github.com/user-attachments/assets/d16c4145-95ab-4b60-a5a6-66cb5d7d0822" />
+<img width="270" height="445" alt="image" src="https://github.com/user-attachments/assets/d16c4145-95ab-4b60-a5a6-66cb5d7d0822" />
 
 
 ## API summary
